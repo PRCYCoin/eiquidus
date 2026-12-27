@@ -949,6 +949,22 @@ Delete the mongo database with the following command:
 
 `npm run delete-database`
 
+#### Backfill Ring Size Script
+
+Looks up the ring size of every saved transaction that has a ring size of 0 and updates the ones where the wallet reports a different value. No other data is changed and the explorer and block sync can keep running. The wallet must be running, and the script will not start while a backup, restore or delete is in progress.
+
+**Arguments (all optional):** `[start block] [end block] [check]`. Adding `check` reports what would be updated without changing the database.
+
+Check a small range first:
+
+`npm run backfill-ringsize 2406038 2407038 check`
+
+Update everything from a certain block onwards:
+
+`npm run backfill-ringsize 2406038`
+
+The script can be stopped with CTRL+C and will show which block to resume from. It is safe to run more than once. The `api_cmds.rpc_concurrent_tasks` setting controls how many wallet lookups are run at the same time.
+
 #### Benchmark Script
 
 This script is more of a debugging tool for developers which allows you to sync a certain amount of blocks (5000 blocks by default) to a separate mongodb database and output the total tx and address records synced along with the total time it took to complete. There is a `benchmark` section in the settings.json file that can be used to configure various benchmarking options.
