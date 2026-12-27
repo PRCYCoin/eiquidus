@@ -151,7 +151,7 @@ block content
                   p
                     div.font-weight-bold getmaxsupply
                     div
-                      em #{settings.locale.api_getmaxsupply}
+                      em #{settings.localization.api_getmaxsupply}
                     a(href='/api/getmaxsupply') #{address}/api/getmaxsupply
               if settings.blockchain_specific.heavycoin.public_apis.getnextrewardestimate.enabled == true && settings.blockchain_specific.heavycoin.api_cmds['getnextrewardestimate'] != null && settings.blockchain_specific.heavycoin.api_cmds['getnextrewardestimate'] != ''
                 li
